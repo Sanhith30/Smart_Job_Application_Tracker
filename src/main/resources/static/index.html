@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Job Tracker | AI-Powered Career Hub</title>
+    <meta name="description" content="Track job applications and get AI-powered resume feedback.">
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link href="css/styles.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+</head>
+<body class="bg-dark text-light">
+
+    <!-- Auth Section (Login/Register) -->
+    <div id="auth-section" class="container-fluid min-vh-100 d-flex align-items-center justify-content-center glow-bg">
+        <div class="auth-card glass-panel p-5 rounded-4 shadow-lg text-center mx-3" style="max-width: 400px; width: 100%;">
+            <h1 class="h3 fw-bold mb-4 bg-gradient-text">Smart Job Tracker</h1>
+            <p class="text-muted mb-4">Your AI-powered career assistant</p>
+            
+            <form id="auth-form">
+                <div class="form-floating mb-3">
+                    <input type="text" class="form-control bg-dark text-light border-secondary" id="username" placeholder="Username" required>
+                    <label for="username" class="text-secondary">Username</label>
+                </div>
+                <div class="form-floating mb-4">
+                    <input type="password" class="form-control bg-dark text-light border-secondary" id="password" placeholder="Password" required>
+                    <label for="password" class="text-secondary">Password</label>
+                </div>
+                
+                <button type="submit" class="btn btn-primary w-100 py-3 rounded-3 fw-semibold gradient-btn mb-3">
+                    Login / Register
+                </button>
+            </form>
+            <div id="auth-error" class="text-danger small fw-medium" style="display:none;"></div>
+            <p class="text-muted small mt-3">If you don't have an account, logging in will automatically register you.</p>
+        </div>
+    </div>
+
+    <!-- Main Dashboard -->
+    <div id="dashboard-section" class="d-none">
+        <!-- Navbar -->
+        <nav class="navbar navbar-expand-lg navbar-dark glass-nav sticky-top">
+            <div class="container">
+                <a class="navbar-brand fw-bold bg-gradient-text" href="#"><i class="bi bi-rocket-takeoff me-2"></i>Smart Job Tracker</a>
+                <div class="d-flex align-items-center">
+                    <span class="me-3 d-none d-md-inline text-secondary">Welcome, <strong id="user-display" class="text-light"></strong></span>
+                    <button id="logout-btn" class="btn btn-outline-danger btn-sm rounded-pill px-3">Logout</button>
+                </div>
+            </div>
+        </nav>
+
+        <div class="container my-5">
+            <!-- Stats Row -->
+            <div class="row g-4 mb-5" id="stats-container">
+                <!-- Stats injected by JS -->
+            </div>
+
+            <!-- Controls: Search & Add -->
+            <div class="row align-items-center mb-4">
+                <div class="col-md-6 mb-3 mb-md-0">
+                    <div class="input-group glass-input rounded-pill overflow-hidden">
+                        <span class="input-group-text bg-transparent border-0 text-secondary"><i class="bi bi-search"></i></span>
+                        <input type="text" id="search-input" class="form-control bg-transparent border-0 text-light shadow-none" placeholder="Search company or role...">
+                    </div>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <button class="btn btn-primary rounded-pill px-4 fw-semibold gradient-btn" data-bs-toggle="modal" data-bs-target="#jobModal" onclick="prepareAddJob()">
+                        <i class="bi bi-plus-lg me-1"></i> Add Application
+                    </button>
+                </div>
+            </div>
+
+            <!-- Job List -->
+            <div class="row g-4" id="jobs-container">
+                <!-- Jobs injected by JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Add/Edit Job Modal -->
+    <div class="modal fade" id="jobModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content bg-dark border-secondary shadow-lg">
+                <div class="modal-header border-secondary">
+                    <h5 class="modal-title text-light fw-bold" id="jobModalTitle">Add Application</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <form id="job-form">
+                        <input type="hidden" id="job-id">
+                        <div class="mb-3">
+                            <label class="form-label text-secondary small">Company</label>
+                            <input type="text" id="job-company" class="form-control bg-dark border-secondary text-light" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label text-secondary small">Role</label>
+                            <input type="text" id="job-role" class="form-control bg-dark border-secondary text-light" required>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-6">
+                                <label class="form-label text-secondary small">Status</label>
+                                <select id="job-status" class="form-select bg-dark border-secondary text-light">
+                                    <option value="APPLIED">Applied</option>
+                                    <option value="INTERVIEW">Interview</option>
+                                    <option value="OFFER">Offer</option>
+                                    <option value="REJECTED">Rejected</option>
+                                </select>
+                            </div>
+                            <div class="col-6">
+                                <label class="form-label text-secondary small">Date Applied</label>
+                                <input type="date" id="job-date" class="form-control bg-dark border-secondary text-light" required>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label text-secondary small">Notes</label>
+                            <textarea id="job-notes" class="form-control bg-dark border-secondary text-light" rows="3"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100 gradient-btn fw-semibold rounded-pill py-2">Save Application</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="js/app.js"></script>
+</body>
+</html>

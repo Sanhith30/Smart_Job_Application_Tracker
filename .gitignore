@@ -1,0 +1,33 @@
+# ==============================================================
+# .gitignore — Smart Job Application Tracker
+# NEVER commit secrets, build artifacts, or IDE files to Git
+# ==============================================================
+
+# ---- Maven build output ----
+target/
+*.class
+*.jar
+*.war
+
+# ---- IDE files ----
+.idea/
+*.iml
+.vscode/
+*.eclipse
+
+# ---- Logs ----
+logs/
+*.log
+
+# ---- Environment / secrets (CRITICAL: never commit these) ----
+.env
+*.env
+application-prod.properties
+application-local.properties
+
+# ---- OS files ----
+.DS_Store
+Thumbs.db
+
+# ---- Docker volumes ----
+mysql-data/
